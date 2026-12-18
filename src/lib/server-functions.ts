@@ -5,6 +5,7 @@ import { stockPickSchema, priceSnapshotSchema, userProfileSchema, type StockPick
 export type { StockPick }
 export type { PriceSnapshot }
 export type { UserProfile }
+export type { DepositTransaction, WithdrawalTransaction, UserBalance } from './db'
 
 // Mock database - in production this would be a real database
 const stockPicks: StockPick[] = []
@@ -150,4 +151,37 @@ export function getBadgeText(percentChange: number) {
   if (absChange < 10) return 'Moderate'
   if (absChange < 20) return 'Significant'
   return 'Major'
+}
+
+// New: Transaction & Balance functions
+export async function initTransactions() {
+  await db.initTransactions()
+}
+
+export async function createDepositTransaction(data: Omit<db.DepositTransaction, 'id' | 'createdAt'>) {
+  return await db.createDepositTransaction(data)
+}
+
+export async function updateDepositTransaction(id: string, status: 'approved' | 'rejected') {
+  return await db.updateDepositTransaction(id, status)
+}
+
+export async function createWithdrawalTransaction(data: Omit<db.WithdrawalTransaction, 'id' | 'requestedAt'>) {
+  return await db.createWithdrawalTransaction(data)
+}
+
+export async function updateWithdrawalTransaction(id: string, status: 'approved' | 'rejected') {
+  return await db.updateWithdrawalTransaction(id, status)
+}
+
+export async function getUserBalance(userId: string) {
+  return await db.getUserBalance(userId)
+}
+
+export async function getDepositTransactions(filters?: { status?: string; userId?: string }) {
+  return await db.getDepositTransactions(filters)
+}
+
+export async function getWithdrawalTransactions(filters?: { status?: string; userId?: string }) {
+  return await db.getWithdrawalTransactions(filters)
 }

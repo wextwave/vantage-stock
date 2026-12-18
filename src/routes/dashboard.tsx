@@ -62,6 +62,28 @@ export const Route = createFileRoute('/dashboard')({
             </div>
           </div>
 
+          {/* CTA Buttons - Deposit and Withdrawal */}
+          <div className="mt-8 pt-8 border-t forestDark/10">
+            <h3 className="font-display font-bold text-forest mb-4">Your Account</h3>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <button
+                className="gold-btn flex-1 py-3 text-forest font-medium text-sm font-display tracking-wider"
+                onClick={() => window.location.href = '/transactions'}
+              >
+                Deposit
+              </button>
+              <button
+                className="gold-outline-btn flex-1 py-3 text-forest font-medium text-sm font-display tracking-wider"
+                onClick={() => window.location.href = '/withdrawal'}
+              >
+                Withdrawal
+              </button>
+            </div>
+            <p className="mt-2 text-forestSoft text-sm">
+              $299/year • Cancel anytime • 30-day money-back guarantee
+            </p>
+          </div>
+
           <div className="mt-8 pt-8 border-t forestDark/10">
             <p className="text-forestSoft text-sm">
               Not a member yet? <a href="/join" className="text-gold font-medium">Join Now</a>
