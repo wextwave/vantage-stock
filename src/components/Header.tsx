@@ -2,7 +2,7 @@ import { cn } from '../lib/utils'
 import { useLocation, useNavigate } from '@tanstack/react-router'
 import { BellIcon, UserIcon, LogOutIcon } from 'lucide-react'
 
-export function Header() {
+export default function Header() {
   const location = useLocation()
   const navigate = useNavigate()
 

@@ -1,6 +1,6 @@
 import { cn } from '../lib/utils'
 
-export function Footer() {
+export default function Footer() {
   return (
     <footer className="site-footer pt-8 pb-6 mt-12">
       <div className="max-w-7xl mx-auto px-6">
