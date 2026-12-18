@@ -1,0 +1,74 @@
+import { createFileRoute, Outlet } from '@tanstack/react-router'
+
+export const Route = createFileRoute('/dashboard')({
+  component: function DashboardPage() {
+    return (
+      <main className="relative z-10 py-24">
+        <section className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-12">
+            <h2 className="display-title font-display font-bold text-4xl md:text-5xl lg:text-6xl text-forest mb-4">
+              Dashboard
+            </h2>
+            <p className="text-forestSoft text-lg leading-relaxed max-w-2xl mx-auto">
+              Your member dashboard with the current stock pick, performance tracking, and more.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6">
+            {/* Featured Stock Card */}
+            <div className="glass-card rounded-2xl p-8">
+              <h3 className="font-display font-bold text-forest mb-4">Stock of the Month</h3>
+              <div className="mb-4">
+                <p className="text-2xl font-bold text-gold">Acme Manufacturing Co.</p>
+                <p className="text-sm text-forestSoft">Ticker: ACM · Published: June 2025</p>
+              </div>
+              <p className="text-forestSoft">
+                +12.4% performance since publish
+              </p>
+              <button className="gold-btn mt-4 w-full">
+                Read Full Analysis
+              </button>
+            </div>
+
+            {/* Action Checklist */}
+            <div className="glass-card rounded-2xl p-8">
+              <h3 className="font-display font-bold text-forest mb-4">Action Checklist</h3>
+              <ul className="space-y-3 text-forestSoft">
+                <li className="flex items-start gap-3">
+                  <span className="w-4 h-4 rounded-full bg-positiveGreen flex items-center justify-center flex-shrink-0">✓</span>
+                  <span>Read the full report</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="w-4 h-4 rounded-full bg-positiveGreen flex items-center justify-center flex-shrink-0">✓</span>
+                  <span>Review risks</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="w-4 h-4 rounded-full bg-positiveGreen flex items-center justify-center flex-shrink-0">○</span>
+                  <span>Add to watchlist</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="w-4 h-4 rounded-full bg-positiveGreen flex items-center justify-center flex-shrink-0">○</span>
+                  <span>Set price alert</span>
+                </li>
+              </ul>
+            </div>
+
+            {/* Performance Snapshot */}
+            <div className="glass-card rounded-2xl p-8">
+              <h3 className="font-display font-bold text-forest mb-4">Performance Snapshot</h3>
+              <div className="text-3xl font-bold text-green-400">+12.4%</div>
+              <p className="text-forestSoft">Average Return</p>
+              <p className="text-xs text-forestSoft">Win Rate: 65%</p>
+            </div>
+          </div>
+
+          <div className="mt-8 pt-8 border-t forestDark/10">
+            <p className="text-forestSoft text-sm">
+              Not a member yet? <a href="/join" className="text-gold font-medium">Join Now</a>
+            </p>
+          </div>
+        </section>
+      </main>
+    )
+  },
+})

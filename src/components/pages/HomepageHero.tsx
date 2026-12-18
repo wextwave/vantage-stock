@@ -42,8 +42,8 @@ export function HomepageHero() {
               </div>
               <div className="absolute inset-0 overflow-hidden">
                 <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-gradient-to-br forest gold opacity-20 rounded-full animate-spin" />
-                <div className="absolute bottom-1/4 right-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-gradient-to-br gold forest opacity-10 rounded-full animate-spin" style="animation-delay: 0.2s" />
-                <div className="absolute top-1/3 right-1/3 w-8 h-8 bg-gradient-to-br forest gold opacity-10 rounded-full animate-spin" style="animation-delay: 0.4s" />
+                <div className="absolute bottom-1/4 right-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-gradient-to-br gold forest opacity-10 rounded-full animate-spin" style={{ animationDelay: '0.2s' }} />
+                <div className="absolute top-1/3 right-1/3 w-8 h-8 bg-gradient-to-br forest gold opacity-10 rounded-full animate-spin" style={{ animationDelay: '0.4s' }} />
               </div>
             </div>
           </div>

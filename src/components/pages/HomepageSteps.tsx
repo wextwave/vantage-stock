@@ -1,5 +1,3 @@
-import { cn } from '../../lib/utils'
-
 export function HomepageSteps() {
   return (
     <section className="py-16 md:py-20 bg-cream">
