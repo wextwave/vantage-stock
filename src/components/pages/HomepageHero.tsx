@@ -31,7 +31,7 @@ export function HomepageHero() {
                 <div className="absolute -top-2 -left-2 rounded-2xl p-6 bg-forestDark/80">
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-sm font-display font-medium text-gold">STOCK OF THE MONTH</span>
-                    <span className="h-4 w-4 rounded-full bg-gradient-to-br forest gold opacity-20" />
+                    <span className="h-4 w-4 rounded-full bg-linear-to-br forest gold opacity-20" />
                   </div>
                   <h3 className="text-xl font-display font-bold text-white">Acme Manufacturing Co.</h3>
                   <p className="text-sm text-gray-200">Ticker: ACM · Published: June 2025</p>
@@ -39,9 +39,9 @@ export function HomepageHero() {
                 </div>
               </div>
               <div className="absolute inset-0 overflow-hidden">
-                <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-gradient-to-br forest gold opacity-20 rounded-full animate-spin" />
-                <div className="absolute bottom-1/4 right-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-gradient-to-br gold forest opacity-10 rounded-full animate-spin" style={{ animationDelay: '0.2s' }} />
-                <div className="absolute top-1/3 right-1/3 w-8 h-8 bg-gradient-to-br forest gold opacity-10 rounded-full animate-spin" style={{ animationDelay: '0.4s' }} />
+                <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-linear-to-br forest gold opacity-20 rounded-full animate-spin" />
+                <div className="absolute bottom-1/4 right-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-linear-to-br gold forest opacity-10 rounded-full animate-spin" style={{ animationDelay: '0.2s' }} />
+                <div className="absolute top-1/3 right-1/3 w-8 h-8 bg-linear-to-br forest gold opacity-10 rounded-full animate-spin" style={{ animationDelay: '0.4s' }} />
               </div>
             </div>
           </div>

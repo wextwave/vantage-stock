@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as JoinRouteImport } from './routes/join'
+import { Route as RoiRouteImport } from './routes/roi'
 
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
@@ -28,11 +29,17 @@ const JoinRoute = JoinRouteImport.update({
   path: '/join',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RoiRoute = RoiRouteImport.update({
+  id: '/roi',
+  path: '/roi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/dashboard': typeof DashboardRoute
   '/join': typeof JoinRoute
+  '/roi': typeof RoiRoute
 }
 export interface FileRoutesByTo {
   '/about': typeof AboutRoute
