@@ -1,5 +1,3 @@
-import { cn } from '../../lib/utils'
-
 export function HomepageHero() {
   return (
     <section className="relative py-24 md:py-32 bg-cream dark:bg-forestDark">
