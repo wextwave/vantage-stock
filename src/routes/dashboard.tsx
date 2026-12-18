@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/dashboard')({
   component: function DashboardPage() {
@@ -39,7 +39,7 @@ export const Route = createFileRoute('/dashboard')({
                   <span>Read the full report</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="w-4 h-4 rounded-full bg-positiveGreen flex items-center justify-center flex-shrink-0">✓</span>
+                  <span className="w-4 h-4 rounded-full bg-positiveGreen flex items-center justify-center flex-shrink-0">○</span>
                   <span>Review risks</span>
                 </li>
                 <li className="flex items-start gap-3">
