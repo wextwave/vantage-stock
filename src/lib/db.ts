@@ -130,32 +130,6 @@ export async function deleteUserProfile(id: string): Promise<void> {
 }
 
 export async function initTransactions() {
-  if (pendingTransactions.deposits.length === 0) {
-    pendingTransactions.deposits = []
-  }
-  if (pendingTransactions.withdrawals.length === 0) {
-    pendingTransactions.withdrawals = []
-//
-// ===== NEW: Staking Database Functions =====
-let stakingRequests: StakingRequest[] = []
-let stakeEarnings: StakeEarnings[] = []
-let userSecurityCodes: UserSecurityCode[] = []
-let apyConfigurations: APYConfiguration[] = []
-let messageBroadcasts: MessageBroadcast[] = []
-let userMessages: UserMessage[] = []
-
-export async function getStakingRequests(filters?: { status?: string; userId?: string }) {
-  let results = [...stakingRequests]
-  if (filters?.status) results = results.filter(r => r.status === filters.status)
-  if (filters?.userId) results = results.filter(r => r.userId === filters.userId)
-  return results
-}
-
-export async function createStakingRequest(data: Omit<StakingRequest, 'id' | 'createdAt'>): Promise<StakingRequest> {
-  const id = crypto.randomUUID()
-  const newRequest: StakingRequest = { id, ...data, createdAt: new Date() }
-  stakingRequests.push(newRequest)
-  return newRequest
 }
 
 export async function updateStakingRequest(id: string, data: Partial<StakingRequest>): Promise<StakingRequest> {
@@ -247,7 +221,6 @@ export async function createUserMessage(data: Omit<UserMessage, 'id' | 'createdA
   userMessages.push(newMessage)
   return newMessage
 }
-  }
 }
 
 // Get user balance including pending transactions
