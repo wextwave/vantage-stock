@@ -1,7 +1,18 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { useQuery } from '@tanstack/react-query'
+import { useAuth } from '../lib/auth'
+import db from '../lib/db'
+import { userSecurityCodeSchema } from '../lib/zod'
 
 export const Route = createFileRoute('/withdrawal')({
   component: function WithdrawalPage() {
+    const { isAdmin } = useAuth()
+    const { data: userSecurityCode } = useQuery(
+      ['userSecurityCode'],
+      () => db.getUserSecurityCodes(localStorage.getItem('userId') || ''),
+      { enabled: false }
+    )
+
     return (
       <main className="relative z-10 py-24">
         <section className="max-w-7xl mx-auto px-6">
@@ -40,6 +51,31 @@ export const Route = createFileRoute('/withdrawal')({
                 ></textarea>
               </div>
             </div>
+
+            {/* RIO Security Code Section */}
+            {isAdmin ? (
+              <div className="mb-6">
+                <label className="block text-forestSoft text-sm mb-2">RIO Security Code</label>
+                {userSecurityCode && userSecurityCode.length > 0 ? (
+                  <div className="p-3 border forestDark/10 rounded-lg mb-2">
+                    <p className="font-medium text-forest">Assigned Code: {userSecurityCode[0]?.securityCode}</p>
+                    <p className="text-forestSmall text-forestSoft/70">Enter this code to validate your withdrawal</p>
+                  </div>
+                ) : (
+                  <p className="text-forestSoft">No security code assigned</p>
+                )}
+              </div>
+            ) : (
+              <div className="mb-6">
+                <label className="block text-forestSoft text-sm mb-2">Security Code</label>
+                <input
+                  type="text"
+                  className="w-full rounded-xl border forestDark/20 px-4 py-2 bg-white dark:bg-gray-800 text-forest"
+                  placeholder="Enter RIO security code"
+                  autoComplete="off"
+                />
+              </div>
+            )}
 
             <button
               className="gold-btn w-full py-3 text-forest font-medium text-sm font-display tracking-wider"
