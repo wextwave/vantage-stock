@@ -25,7 +25,7 @@ export function HomepageSteps() {
           </div>
 
           <div className="glass-card rounded-2xl p-8 text-center transform hover:translate-y-2 transition">
-            <div className="w-14 h-14 mx-auto mb-6 rounded-2xl bg-gradient-to-br positiveGreen amberWarning via-positiveGreen flex items-center justify-center">
+            <div className="w-14 h-14 mx-auto mb-6 rounded-2xl bg-linear-to-br positiveGreen amberWarning via-positiveGreen flex items-center justify-center">
               <span className="text-3xl font-display font-bold text-positiveGreen">03</span>
             </div>
             <h3 className="text-xl font-display font-bold text-positiveGreen">Start Investing</h3>
