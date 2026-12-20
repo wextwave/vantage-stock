@@ -30,6 +30,25 @@ export const Route = createFileRoute('/dashboard')({
               </button>
             </div>
 
+            {/* Staking Dashboard */}
+            <div className="glass-card rounded-2xl p-8">
+              <h3 className="font-display font-bold text-forest mb-4">Staking</h3>
+              <div className="space-y-4">
+                <p className="text-forestSoft">Staked Assets</p>
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="bg-forestDark/20 rounded-xl p-3">
+                    <p className="text-forestSoft text-sm">Current Stake</p>
+                    <p className="text-2xl font-bold text-gold">$2,500.00</p>
+                  </div>
+                  <div className="bg-forestDark/20 rounded-xl p-3">
+                    <p className="text-forestSoft text-sm">Pending Rewards</p>
+                    <p className="text-2xl font-bold text-green-400">$150.50</p>
+                  </div>
+                </div>
+                <p className="text-forestSoft">Reward Rate: 6.0% APY</p>
+              </div>
+            </div>
+
             {/* Action Checklist */}
             <div className="glass-card rounded-2xl p-8">
               <h3 className="font-display font-bold text-forest mb-4">Action Checklist</h3>
@@ -60,7 +79,6 @@ export const Route = createFileRoute('/dashboard')({
               <p className="text-forestSoft">Average Return</p>
               <p className="text-xs text-forestSoft">Win Rate: 65%</p>
             </div>
-<div className="grid grid-cols-1 gap-6">
           </div>
 
           {/* CTA Buttons - Deposit and Withdrawal */}
