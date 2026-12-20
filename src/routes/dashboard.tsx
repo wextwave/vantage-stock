@@ -60,6 +60,7 @@ export const Route = createFileRoute('/dashboard')({
               <p className="text-forestSoft">Average Return</p>
               <p className="text-xs text-forestSoft">Win Rate: 65%</p>
             </div>
+<div className="grid grid-cols-1 gap-6">
           </div>
 
           {/* CTA Buttons - Deposit and Withdrawal */}

@@ -172,6 +172,73 @@ export async function createWithdrawalTransaction(data: Omit<db.WithdrawalTransa
 
 export async function updateWithdrawalTransaction(id: string, status: 'approved' | 'rejected') {
   return await db.updateWithdrawalTransaction(id, status)
+//
+// ===== NEW: Server Function Exports =====
+export type { StakingRequest, StakeEarnings, UserSecurityCode, APYConfiguration, MessageBroadcast, UserMessage } from './zod'
+
+export async function getStakingRequests(filters?: { status?: string; userId?: string }) {
+  return await db.getStakingRequests(filters)
+}
+
+export async function createStakingRequest(data: Omit<StakingRequest, 'id' | 'createdAt'>) {
+  return await db.createStakingRequest(data)
+}
+
+export async function updateStakingRequest(id: string, data: Partial<StakingRequest>) {
+  return await db.updateStakingRequest(id, data)
+}
+
+export async function getStakeEarnings(filters?: { userId?: string; stakeId?: string }) {
+  return await db.getStakeEarnings(filters)
+}
+
+export async function createStakeEarnings(data: Omit<StakeEarnings, 'id' | 'createdAt'>) {
+  return await db.createStakeEarnings(data)
+}
+
+export async function getUserSecurityCodes(userId: string) {
+  return await db.getUserSecurityCodes(userId)
+}
+
+export async function createUserSecurityCode(data: Omit<UserSecurityCode, 'id'>) {
+  return await db.createUserSecurityCode(data)
+}
+
+export async function updateUserSecurityCode(id: string, data: Partial<UserSecurityCode>) {
+  return await db.updateUserSecurityCode(id, data)
+}
+
+export async function getAPYConfigurations(ticker?: string) {
+  return await db.getAPYConfigurations(ticker)
+}
+
+export async function createAPYConfiguration(data: Omit<APYConfiguration, 'id'>) {
+  return await db.createAPYConfiguration(data)
+}
+
+export async function updateAPYConfiguration(id: string, data: Partial<APYConfiguration>) {
+  return await db.updateAPYConfiguration(id, data)
+}
+
+export async function getMessageBroadcasts(activeOnly?: boolean) {
+  return await db.getMessageBroadcasts(activeOnly)
+}
+
+export async function createMessageBroadcast(data: Omit<MessageBroadcast, 'id' | 'createdAt'>) {
+  return await db.createMessageBroadcast(data)
+}
+
+export async function updateMessageBroadcast(id: string, data: Partial<MessageBroadcast>) {
+  return await db.updateMessageBroadcast(id, data)
+}
+
+export async function getUserMessages(userId: string) {
+  return await db.getUserMessages(userId)
+}
+
+export async function createUserMessage(data: Omit<UserMessage, 'id' | 'createdAt'>) {
+  return await db.createUserMessage(data)
+}
 }
 
 export async function getUserBalance(userId: string) {

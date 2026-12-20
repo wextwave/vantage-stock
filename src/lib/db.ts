@@ -135,6 +135,118 @@ export async function initTransactions() {
   }
   if (pendingTransactions.withdrawals.length === 0) {
     pendingTransactions.withdrawals = []
+//
+// ===== NEW: Staking Database Functions =====
+let stakingRequests: StakingRequest[] = []
+let stakeEarnings: StakeEarnings[] = []
+let userSecurityCodes: UserSecurityCode[] = []
+let apyConfigurations: APYConfiguration[] = []
+let messageBroadcasts: MessageBroadcast[] = []
+let userMessages: UserMessage[] = []
+
+export async function getStakingRequests(filters?: { status?: string; userId?: string }) {
+  let results = [...stakingRequests]
+  if (filters?.status) results = results.filter(r => r.status === filters.status)
+  if (filters?.userId) results = results.filter(r => r.userId === filters.userId)
+  return results
+}
+
+export async function createStakingRequest(data: Omit<StakingRequest, 'id' | 'createdAt'>): Promise<StakingRequest> {
+  const id = crypto.randomUUID()
+  const newRequest: StakingRequest = { id, ...data, createdAt: new Date() }
+  stakingRequests.push(newRequest)
+  return newRequest
+}
+
+export async function updateStakingRequest(id: string, data: Partial<StakingRequest>): Promise<StakingRequest> {
+  const index = stakingRequests.findIndex(r => r.id === id)
+  if (index === -1) throw new Error('Staking request not found')
+  stakingRequests[index] = { ...stakingRequests[index], ...data }
+  return stakingRequests[index]
+}
+
+export async function getStakeEarnings(filters?: { userId?: string; stakeId?: string }) {
+  let results = [...stakeEarnings]
+  if (filters?.userId) results = results.filter(r => r.userId === filters.userId)
+  if (filters?.stakeId) results = results.filter(r => r.stakeId === filters.stakeId)
+  return results
+}
+
+export async function createStakeEarnings(data: Omit<StakeEarnings, 'id' | 'createdAt'>): Promise<StakeEarnings> {
+  const id = crypto.randomUUID()
+  const newEarnings: StakeEarnings = { id, ...data, createdAt: new Date() }
+  stakeEarnings.push(newEarnings)
+  return newEarnings
+}
+
+export async function getUserSecurityCodes(userId: string) {
+  return userSecurityCodes.filter(c => c.userId === userId)
+}
+
+export async function createUserSecurityCode(data: Omit<UserSecurityCode, 'id'>): Promise<UserSecurityCode> {
+  const id = crypto.randomUUID()
+  const newCode: UserSecurityCode = { id, ...data, createdAt: new Date() }
+  userSecurityCodes.push(newCode)
+  return newCode
+}
+
+export async function updateUserSecurityCode(id: string, data: Partial<UserSecurityCode>): Promise<UserSecurityCode | undefined> {
+  const index = userSecurityCodes.findIndex(c => c.id === id)
+  if (index === -1) return undefined
+  userSecurityCodes[index] = { ...userSecurityCodes[index], ...data }
+  return userSecurityCodes[index]
+}
+
+export async function getAPYConfigurations(ticker?: string) {
+  let results = [...apyConfigurations]
+  if (ticker) results = results.filter(c => c.ticker === ticker)
+  return results
+}
+
+export async function createAPYConfiguration(data: Omit<APYConfiguration, 'id'>): Promise<APYConfiguration> {
+  const id = crypto.randomUUID()
+  const newConfig: APYConfiguration = { id, ...data }
+  apyConfigurations.push(newConfig)
+  return newConfig
+}
+
+export async function updateAPYConfiguration(id: string, data: Partial<APYConfiguration>): Promise<APYConfiguration | undefined> {
+  const index = apyConfigurations.findIndex(c => c.id === id)
+  if (index === -1) return undefined
+  apyConfigurations[index] = { ...apyConfigurations[index], ...data }
+  return apyConfigurations[index]
+}
+
+export async function getMessageBroadcasts(activeOnly?: boolean) {
+  let results = [...messageBroadcasts]
+  if (activeOnly) results = results.filter(b => b.isActive)
+  return results
+}
+
+export async function createMessageBroadcast(data: Omit<MessageBroadcast, 'id' | 'createdAt'>): Promise<MessageBroadcast> {
+  const id = crypto.randomUUID()
+  const newBroadcast: MessageBroadcast = { id, ...data, createdAt: new Date() }
+  messageBroadcasts.push(newBroadcast)
+  return newBroadcast
+}
+
+export async function updateMessageBroadcast(id: string, data: Partial<MessageBroadcast>): Promise<MessageBroadcast | undefined> {
+  const index = messageBroadcasts.findIndex(b => b.id === id)
+  if (index === -1) return undefined
+  messageBroadcasts[index] = { ...messageBroadcasts[index], ...data }
+  return messageBroadcasts[index]
+}
+
+export async function getUserMessages(userId: string) {
+  return userMessages.filter(m => m.userId === userId)
+}
+
+export async function createUserMessage(data: Omit<UserMessage, 'id' | 'createdAt'>): Promise<UserMessage> {
+  const id = crypto.randomUUID()
+  const newMessage: UserMessage = { id, ...data, createdAt: new Date() }
+  userMessages.push(newMessage)
+  return newMessage
+}
   }
 }
 
