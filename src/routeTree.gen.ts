@@ -16,6 +16,7 @@ import { Route as AdminSecurityRouteImport } from './routes/admin-security'
 import { Route as AdminStakingRouteImport } from './routes/admin-staking'
 import { Route as AdminSupportRouteImport } from './routes/admin-support'
 import { Route as AdminUsersRouteImport } from './routes/admin-users'
+import { Route as AlertsRouteImport } from './routes/alerts'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DepositRouteImport } from './routes/deposit'
 import { Route as JoinRouteImport } from './routes/join'
@@ -23,6 +24,7 @@ import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RoiRouteImport } from './routes/roi'
 import { Route as TransactionsRouteImport } from './routes/transactions'
+import { Route as WatchlistRouteImport } from './routes/watchlist'
 import { Route as WithdrawalRouteImport } from './routes/withdrawal'
 
 const AboutRoute = AboutRouteImport.update({
@@ -60,6 +62,11 @@ const AdminUsersRoute = AdminUsersRouteImport.update({
   path: '/admin-users',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AlertsRoute = AlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -95,6 +102,11 @@ const TransactionsRoute = TransactionsRouteImport.update({
   path: '/transactions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WatchlistRoute = WatchlistRouteImport.update({
+  id: '/watchlist',
+  path: '/watchlist',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WithdrawalRoute = WithdrawalRouteImport.update({
   id: '/withdrawal',
   path: '/withdrawal',
@@ -109,6 +121,7 @@ export interface FileRoutesByFullPath {
   '/admin-staking': typeof AdminStakingRoute
   '/admin-support': typeof AdminSupportRoute
   '/admin-users': typeof AdminUsersRoute
+  '/alerts': typeof AlertsRoute
   '/dashboard': typeof DashboardRoute
   '/deposit': typeof DepositRoute
   '/join': typeof JoinRoute
@@ -116,6 +129,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/roi': typeof RoiRoute
   '/transactions': typeof TransactionsRoute
+  '/watchlist': typeof WatchlistRoute
   '/withdrawal': typeof WithdrawalRoute
 }
 export interface FileRoutesByTo {
@@ -126,6 +140,7 @@ export interface FileRoutesByTo {
   '/admin-staking': typeof AdminStakingRoute
   '/admin-support': typeof AdminSupportRoute
   '/admin-users': typeof AdminUsersRoute
+  '/alerts': typeof AlertsRoute
   '/dashboard': typeof DashboardRoute
   '/deposit': typeof DepositRoute
   '/join': typeof JoinRoute
@@ -133,6 +148,7 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/roi': typeof RoiRoute
   '/transactions': typeof TransactionsRoute
+  '/watchlist': typeof WatchlistRoute
   '/withdrawal': typeof WithdrawalRoute
 }
 export interface FileRoutesById {
@@ -144,6 +160,7 @@ export interface FileRoutesById {
   '/admin-staking': typeof AdminStakingRoute
   '/admin-support': typeof AdminSupportRoute
   '/admin-users': typeof AdminUsersRoute
+  '/alerts': typeof AlertsRoute
   '/dashboard': typeof DashboardRoute
   '/deposit': typeof DepositRoute
   '/join': typeof JoinRoute
@@ -151,6 +168,7 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/roi': typeof RoiRoute
   '/transactions': typeof TransactionsRoute
+  '/watchlist': typeof WatchlistRoute
   '/withdrawal': typeof WithdrawalRoute
 }
 export interface FileRouteTypes {
@@ -163,6 +181,7 @@ export interface FileRouteTypes {
     | '/admin-staking'
     | '/admin-support'
     | '/admin-users'
+    | '/alerts'
     | '/dashboard'
     | '/deposit'
     | '/join'
@@ -170,6 +189,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/roi'
     | '/transactions'
+    | '/watchlist'
     | '/withdrawal'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -180,6 +200,7 @@ export interface FileRouteTypes {
     | '/admin-staking'
     | '/admin-support'
     | '/admin-users'
+    | '/alerts'
     | '/dashboard'
     | '/deposit'
     | '/join'
@@ -187,6 +208,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/roi'
     | '/transactions'
+    | '/watchlist'
     | '/withdrawal'
   id:
     | '__root__'
@@ -197,6 +219,7 @@ export interface FileRouteTypes {
     | '/admin-staking'
     | '/admin-support'
     | '/admin-users'
+    | '/alerts'
     | '/dashboard'
     | '/deposit'
     | '/join'
@@ -204,6 +227,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/roi'
     | '/transactions'
+    | '/watchlist'
     | '/withdrawal'
   fileRoutesById: FileRoutesById
 }
@@ -215,6 +239,7 @@ export interface RootRouteChildren {
   AdminStakingRoute: typeof AdminStakingRoute
   AdminSupportRoute: typeof AdminSupportRoute
   AdminUsersRoute: typeof AdminUsersRoute
+  AlertsRoute: typeof AlertsRoute
   DashboardRoute: typeof DashboardRoute
   DepositRoute: typeof DepositRoute
   JoinRoute: typeof JoinRoute
@@ -222,6 +247,7 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   RoiRoute: typeof RoiRoute
   TransactionsRoute: typeof TransactionsRoute
+  WatchlistRoute: typeof WatchlistRoute
   WithdrawalRoute: typeof WithdrawalRoute
 }
 
@@ -276,6 +302,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminUsersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/alerts': {
+      id: '/alerts'
+      path: '/alerts'
+      fullPath: '/alerts'
+      preLoaderRoute: typeof AlertsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
@@ -325,6 +358,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TransactionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/watchlist': {
+      id: '/watchlist'
+      path: '/watchlist'
+      fullPath: '/watchlist'
+      preLoaderRoute: typeof WatchlistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/withdrawal': {
       id: '/withdrawal'
       path: '/withdrawal'
@@ -343,6 +383,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminStakingRoute: AdminStakingRoute,
   AdminSupportRoute: AdminSupportRoute,
   AdminUsersRoute: AdminUsersRoute,
+  AlertsRoute: AlertsRoute,
   DashboardRoute: DashboardRoute,
   DepositRoute: DepositRoute,
   JoinRoute: JoinRoute,
@@ -350,6 +391,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   RoiRoute: RoiRoute,
   TransactionsRoute: TransactionsRoute,
+  WatchlistRoute: WatchlistRoute,
   WithdrawalRoute: WithdrawalRoute,
 }
 export const routeTree = rootRouteImport
