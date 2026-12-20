@@ -1,50 +1,141 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { useQuery } from '@tanstack/react-query'
+import { useAuth } from '../lib/auth'
+import db from '../lib/db'
+import { messageBroadcastSchema, userMessageSchema } from '../lib/zod'
 
 export const Route = createFileRoute('/notifications')({
   component: function NotificationsPage() {
+    const { isAdmin } = useAuth()
+
+    if (!isAdmin) {
+      return (
+        <main className="relative z-10 py-24">
+          <section className="max-w-7xl mx-auto px-6">
+            <div className="text-center py-20">
+              <h2 className="text-3xl font-bold text-red-500 mb-4">Access Denied</h2>
+              <p className="text-forestSoft text-lg">You do not have permission to access the notifications panel.</p>
+              <button className="gold-btn mt-6 px-6 py-2" onClick={() => window.location.href = '/dashboard'}>Go to Dashboard</button>
+            </div>
+          </section>
+        </main>
+      )
+    }
+
+    const { data: broadcasts } = useQuery(
+      ['messageBroadcasts'],
+      () => db.getMessageBroadcasts(true),
+      { enabled: false }
+    )
+
+    const { data: userMessages } = useQuery(
+      ['userMessages'],
+      () => db.getUserMessages(localStorage.getItem('userId') || ''),
+      { enabled: false }
+    )
+
+    const handleCreateBroadcast = () => {
+      const title = prompt('Enter broadcast title:')
+      const content = prompt('Enter broadcast content:')
+      if (title && content) {
+        db.createMessageBroadcast({
+          adminId: localStorage.getItem('userId') || '',
+          title,
+          content,
+          targetUserId: null, // Broadcast to all
+        })
+        window.location.reload()
+      }
+    }
+
+    const handleDeleteBroadcast = (broadcastId: string) => {
+      db.updateMessageBroadcast(broadcastId, { isActive: false })
+      window.location.reload()
+    }
+
     return (
       <main className="relative z-10 py-24">
         <section className="max-w-7xl mx-auto px-6">
-          <div className="glass-card rounded-2xl p-8">
-            <h2 className="font-display font-bold text-forest mb-3">Notifications</h2>
-            <div className="space-y-4 text-forestSoft">
-              <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-bg forest flex items-center justify-center shrink-0">
-                  <svg className="w-4 h-4 text-white" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 7l5 10 10-5H2z"/></svg>
-                </div>
-                <div>
-                  <p className="font-medium">New stock pick available</p>
-                  <p className="text-xs">23 hours ago</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-bg amberWarning flex items-center justify-center shrink-0">
-                  <svg className="w-4 h-4 text-white" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6zM4.98 4.98l.01.01L12 12l10.01-10.01.01.01L12 12l-10.01 10.01-.01-.01L12 12l-10.01-10.01zM12 4.98l-1.73 1.73L5.05 5.05 4.98 4.98 12 12z"/></svg>
-                </div>
-                <div>
-                  <p className="font-medium">Price alert triggered</p>
-                  <p className="text-xs">Yesterday</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-bg green-500 flex items-center justify-center shrink-0">
-                  <svg className="w-4 h-4 text-white" viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 12 12 12 2 7.477 2 12s4.477 10 10 10zM12 8a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>
-                </div>
-                <div>
-                  <p className="font-medium">Monthly digest sent</p>
-                  <p className="text-xs">2 days ago</p>
-                </div>
-              </div>
-            </div>
-            <div className="mt-4 text-right">
-              <button className="text-forestSoft text-sm hover:underline">View all →</button>
-            </div>
+          <div className="text-center mb-12">
+            <h2 className="display-title font-display font-bold text-4xl md:text-5xl lg:text-6xl text-forest mb-4">
+              Message Broadcast
+            </h2>
+            <p className="text-forestSoft text-lg leading-relaxed max-w-2xl mx-auto">
+              Admin messages and notices for users
+            </p>
           </div>
-          <div className="pt-6 border-t forestDark/10">
-            <div className="flex items-center justify-between text-forestSoft">
-              <span>Last updated: just now</span>
-              <span className="text-green-400">Market: <span id="market-status">Closed</span></span>
+
+          {/* Create Broadcast Form */}
+          <div className="glass-card rounded-2xl p-8 mb-8">
+            <h3 className="font-display font-bold text-forest mb-4">Create Broadcast Message</h3>
+            <p className="text-forestSoft mb-4">Send a message to all users or a specific user</p>
+            
+            <button
+              className="gold-btn w-full py-3 text-forest font-medium text-sm font-display tracking-wider"
+              onClick={handleCreateBroadcast}
+            >
+              Create New Broadcast
+            </button>
+          </div>
+
+          {/* Broadcast Messages List */}
+          {isAdmin && broadcasts ? (
+            <div className="glass-card rounded-2xl p-8 mb-8">
+              <h3 className="font-display font-bold text-forest mb-4">Active Broadcasts</h3>
+              {broadcasts.length > 0 ? (
+                <div className="space-y-4">
+                  {broadcasts.map((broadcast) => (
+                    <div key={broadcast.id} className="p-4 border forestDark/10 rounded-lg">
+                      <div className="flex justify-between items-start mb-2">
+                        <div>
+                          <p className="font-medium text-forest">{broadcast.title}</p>
+                          <p className="text-forestSoft text-sm">{broadcast.createdAt.toLocaleDateString()}</p>
+                        </div>
+                        {broadcast.targetUserId ? (
+                          <span className="text-forestSmall text-forestSoft/70">Target: Specific User</span>
+                        ) : (
+                          <span className="text-forestSmall text-forestSoft/70">Target: All Users</span>
+                        )}
+                      </div>
+                      <p className="text-forestSoft">{broadcast.content.substring(0, 100)}{broadcast.content.length > 100 ? '...' : ''}</p>
+                      {broadcast.targetUserId ? (
+                        <button
+                          className="gold-outline-btn text-xs px-2 py-1 rounded"
+                          onClick={handleDeleteBroadcast.bind(null, broadcast.id)}
+                        >
+                          Delete
+                        </button>
+                      ) : (
+                        <span className="text-forestSmall text-forestSoft/70">(Broadcast to all - cannot delete individually)</span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-forestSoft">No active broadcasts</p>
+              )}
             </div>
+          ) : null}
+
+          {/* User Messages */}
+          <div className="glass-card rounded-2xl p-8">
+            <h3 className="font-display font-bold text-forest mb-4">Your Messages</h3>
+            {userMessages ? (
+              <div className="space-y-3">
+                {userMessages.map((msg) => (
+                  <div key={msg.id} className="p-3 border forestDark/10 rounded-lg">
+                    <p className="font-medium text-forest {msg.type === 'outgoing' ? 'text-forest' : 'text-gold'}">
+                      {msg.message}
+                    </p>
+                    <p className="text-forestSmall text-forestSoft/70">
+                      {new Date(msg.createdAt).toLocaleTimeString()}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-forestSoft">No messages yet</p>
+            )}
           </div>
         </section>
       </main>

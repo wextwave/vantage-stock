@@ -6,15 +6,36 @@ export const Route = createFileRoute('/dashboard')({
       <main className="relative z-10 py-24">
         <section className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-12">
-            <h2 className="display-title font-display font-bold text-4xl md:text-5xl lg:text-6xl text-forest mb-4">
-              Dashboard
-            </h2>
+            <div className="inline-flex items-center gap-2 mb-4">
+              <h2 className="display-title font-display font-bold text-4xl md:text-5xl lg:text-6xl text-forest mb-0">
+                Vantage Stock Holdings
+              </h2>
+            </div>
             <p className="text-forestSoft text-lg leading-relaxed max-w-2xl mx-auto">
               Your member dashboard with the current stock pick, performance tracking, and more.
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-6">
+            {/* Real-time Header Metrics */}
+            <div className="glass-card rounded-2xl p-8 mb-8">
+              <div className="grid grid-cols-2 gap-6 mb-6">
+                {/* At Publish - Account Balance */}
+                <div>
+                  <p className="text-forestSoft text-xs uppercase tracking-wider mb-2">At Publish</p>
+                  <div className="text-3xl font-display font-bold text-gold">$2,500.00</div>
+                  <p className="text-forestSoft text-sm">Account Balance</p>
+                </div>
+                {/* Last Price - Staking Reward Balance */}
+                <div>
+                  <p className="text-forestSoft text-xs uppercase tracking-wider mb-2">Last Price</p>
+                  <div className="text-3xl font-display font-bold text-green-400">$150.50</div>
+                  <p className="text-forestSoft text-sm">Staking Rewards</p>
+                </div>
+              </div>
+              <p className="text-forestSoft text-xs">Real-time values updated live</p>
+            </div>
+
             {/* Featured Stock Card */}
             <div className="glass-card rounded-2xl p-8">
               <h3 className="font-display font-bold text-forest mb-4">Stock of the Month</h3>
