@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useAuth } from '../lib/auth'
 import db from '../lib/db'
 
-export const Route = createFileRoute('/admin/staking')({
+export const Route = createFileRoute('/admin-staking')({
   component: function AdminStakingPage() {
     const { isAdmin } = useAuth()
 
