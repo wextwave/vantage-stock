@@ -9,55 +9,250 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AdminRewardsRouteImport } from './routes/admin-rewards'
+import { Route as AdminSecurityRouteImport } from './routes/admin-security'
+import { Route as AdminStakingRouteImport } from './routes/admin-staking'
+import { Route as AdminSupportRouteImport } from './routes/admin-support'
+import { Route as AdminUsersRouteImport } from './routes/admin-users'
+import { Route as AlertsRouteImport } from './routes/alerts'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as DepositRouteImport } from './routes/deposit'
+import { Route as JoinRouteImport } from './routes/join'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as RoiRouteImport } from './routes/roi'
+import { Route as TransactionsRouteImport } from './routes/transactions'
+import { Route as WatchlistRouteImport } from './routes/watchlist'
+import { Route as WithdrawalRouteImport } from './routes/withdrawal'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRewardsRoute = AdminRewardsRouteImport.update({
+  id: '/admin-rewards',
+  path: '/admin-rewards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSecurityRoute = AdminSecurityRouteImport.update({
+  id: '/admin-security',
+  path: '/admin-security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminStakingRoute = AdminStakingRouteImport.update({
+  id: '/admin-staking',
+  path: '/admin-staking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSupportRoute = AdminSupportRouteImport.update({
+  id: '/admin-support',
+  path: '/admin-support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/admin-users',
+  path: '/admin-users',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlertsRoute = AlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DepositRoute = DepositRouteImport.update({
+  id: '/deposit',
+  path: '/deposit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JoinRoute = JoinRouteImport.update({
+  id: '/join',
+  path: '/join',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoiRoute = RoiRouteImport.update({
+  id: '/roi',
+  path: '/roi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransactionsRoute = TransactionsRouteImport.update({
+  id: '/transactions',
+  path: '/transactions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WatchlistRoute = WatchlistRouteImport.update({
+  id: '/watchlist',
+  path: '/watchlist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WithdrawalRoute = WithdrawalRouteImport.update({
+  id: '/withdrawal',
+  path: '/withdrawal',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
+  '/admin-rewards': typeof AdminRewardsRoute
+  '/admin-security': typeof AdminSecurityRoute
+  '/admin-staking': typeof AdminStakingRoute
+  '/admin-support': typeof AdminSupportRoute
+  '/admin-users': typeof AdminUsersRoute
+  '/alerts': typeof AlertsRoute
+  '/dashboard': typeof DashboardRoute
+  '/deposit': typeof DepositRoute
+  '/join': typeof JoinRoute
+  '/notifications': typeof NotificationsRoute
+  '/profile': typeof ProfileRoute
+  '/roi': typeof RoiRoute
+  '/transactions': typeof TransactionsRoute
+  '/watchlist': typeof WatchlistRoute
+  '/withdrawal': typeof WithdrawalRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
+  '/admin-rewards': typeof AdminRewardsRoute
+  '/admin-security': typeof AdminSecurityRoute
+  '/admin-staking': typeof AdminStakingRoute
+  '/admin-support': typeof AdminSupportRoute
+  '/admin-users': typeof AdminUsersRoute
+  '/alerts': typeof AlertsRoute
+  '/dashboard': typeof DashboardRoute
+  '/deposit': typeof DepositRoute
+  '/join': typeof JoinRoute
+  '/notifications': typeof NotificationsRoute
+  '/profile': typeof ProfileRoute
+  '/roi': typeof RoiRoute
+  '/transactions': typeof TransactionsRoute
+  '/watchlist': typeof WatchlistRoute
+  '/withdrawal': typeof WithdrawalRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
+  '/admin-rewards': typeof AdminRewardsRoute
+  '/admin-security': typeof AdminSecurityRoute
+  '/admin-staking': typeof AdminStakingRoute
+  '/admin-support': typeof AdminSupportRoute
+  '/admin-users': typeof AdminUsersRoute
+  '/alerts': typeof AlertsRoute
+  '/dashboard': typeof DashboardRoute
+  '/deposit': typeof DepositRoute
+  '/join': typeof JoinRoute
+  '/notifications': typeof NotificationsRoute
+  '/profile': typeof ProfileRoute
+  '/roi': typeof RoiRoute
+  '/transactions': typeof TransactionsRoute
+  '/watchlist': typeof WatchlistRoute
+  '/withdrawal': typeof WithdrawalRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about'
+  fullPaths:
+    | '/about'
+    | '/admin'
+    | '/admin-rewards'
+    | '/admin-security'
+    | '/admin-staking'
+    | '/admin-support'
+    | '/admin-users'
+    | '/alerts'
+    | '/dashboard'
+    | '/deposit'
+    | '/join'
+    | '/notifications'
+    | '/profile'
+    | '/roi'
+    | '/transactions'
+    | '/watchlist'
+    | '/withdrawal'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about'
-  id: '__root__' | '/' | '/about'
+  to:
+    | '/about'
+    | '/admin'
+    | '/admin-rewards'
+    | '/admin-security'
+    | '/admin-staking'
+    | '/admin-support'
+    | '/admin-users'
+    | '/alerts'
+    | '/dashboard'
+    | '/deposit'
+    | '/join'
+    | '/notifications'
+    | '/profile'
+    | '/roi'
+    | '/transactions'
+    | '/watchlist'
+    | '/withdrawal'
+  id:
+    | '__root__'
+    | '/about'
+    | '/admin'
+    | '/admin-rewards'
+    | '/admin-security'
+    | '/admin-staking'
+    | '/admin-support'
+    | '/admin-users'
+    | '/alerts'
+    | '/dashboard'
+    | '/deposit'
+    | '/join'
+    | '/notifications'
+    | '/profile'
+    | '/roi'
+    | '/transactions'
+    | '/watchlist'
+    | '/withdrawal'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AdminRoute: typeof AdminRoute
+  AdminRewardsRoute: typeof AdminRewardsRoute
+  AdminSecurityRoute: typeof AdminSecurityRoute
+  AdminStakingRoute: typeof AdminStakingRoute
+  AdminSupportRoute: typeof AdminSupportRoute
+  AdminUsersRoute: typeof AdminUsersRoute
+  AlertsRoute: typeof AlertsRoute
+  DashboardRoute: typeof DashboardRoute
+  DepositRoute: typeof DepositRoute
+  JoinRoute: typeof JoinRoute
+  NotificationsRoute: typeof NotificationsRoute
+  ProfileRoute: typeof ProfileRoute
+  RoiRoute: typeof RoiRoute
+  TransactionsRoute: typeof TransactionsRoute
+  WatchlistRoute: typeof WatchlistRoute
+  WithdrawalRoute: typeof WithdrawalRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -65,12 +260,139 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-rewards': {
+      id: '/admin-rewards'
+      path: '/admin-rewards'
+      fullPath: '/admin-rewards'
+      preLoaderRoute: typeof AdminRewardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-security': {
+      id: '/admin-security'
+      path: '/admin-security'
+      fullPath: '/admin-security'
+      preLoaderRoute: typeof AdminSecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-staking': {
+      id: '/admin-staking'
+      path: '/admin-staking'
+      fullPath: '/admin-staking'
+      preLoaderRoute: typeof AdminStakingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-support': {
+      id: '/admin-support'
+      path: '/admin-support'
+      fullPath: '/admin-support'
+      preLoaderRoute: typeof AdminSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-users': {
+      id: '/admin-users'
+      path: '/admin-users'
+      fullPath: '/admin-users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alerts': {
+      id: '/alerts'
+      path: '/alerts'
+      fullPath: '/alerts'
+      preLoaderRoute: typeof AlertsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/deposit': {
+      id: '/deposit'
+      path: '/deposit'
+      fullPath: '/deposit'
+      preLoaderRoute: typeof DepositRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/join': {
+      id: '/join'
+      path: '/join'
+      fullPath: '/join'
+      preLoaderRoute: typeof JoinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roi': {
+      id: '/roi'
+      path: '/roi'
+      fullPath: '/roi'
+      preLoaderRoute: typeof RoiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transactions': {
+      id: '/transactions'
+      path: '/transactions'
+      fullPath: '/transactions'
+      preLoaderRoute: typeof TransactionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/watchlist': {
+      id: '/watchlist'
+      path: '/watchlist'
+      fullPath: '/watchlist'
+      preLoaderRoute: typeof WatchlistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/withdrawal': {
+      id: '/withdrawal'
+      path: '/withdrawal'
+      fullPath: '/withdrawal'
+      preLoaderRoute: typeof WithdrawalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AdminRoute: AdminRoute,
+  AdminRewardsRoute: AdminRewardsRoute,
+  AdminSecurityRoute: AdminSecurityRoute,
+  AdminStakingRoute: AdminStakingRoute,
+  AdminSupportRoute: AdminSupportRoute,
+  AdminUsersRoute: AdminUsersRoute,
+  AlertsRoute: AlertsRoute,
+  DashboardRoute: DashboardRoute,
+  DepositRoute: DepositRoute,
+  JoinRoute: JoinRoute,
+  NotificationsRoute: NotificationsRoute,
+  ProfileRoute: ProfileRoute,
+  RoiRoute: RoiRoute,
+  TransactionsRoute: TransactionsRoute,
+  WatchlistRoute: WatchlistRoute,
+  WithdrawalRoute: WithdrawalRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

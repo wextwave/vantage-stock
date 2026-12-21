@@ -1,10 +1,12 @@
 import { db } from './db'
 import { stockPickSchema, priceSnapshotSchema, userProfileSchema, type StockPick, type PriceSnapshot, type UserProfile } from './zod'
+export type { StakingRequest, StakeEarnings, UserSecurityCode, APYConfiguration, MessageBroadcast, UserMessage } from './zod'
 
 // Stock Picks
 export type { StockPick }
 export type { PriceSnapshot }
 export type { UserProfile }
+export type { DepositTransaction, WithdrawalTransaction, UserBalance } from './db'
 
 // Mock database - in production this would be a real database
 const stockPicks: StockPick[] = []
@@ -12,14 +14,14 @@ const priceSnapshots: PriceSnapshot[] = []
 const userProfiles: UserProfile[] = []
 
 // Stock Picks management
-export async function getStockPicks(filters?: { status?: string; month?: string }) {
+export const getStockPicks = (filters) => {
   let results = [...stockPicks]
   if (filters?.status) results = results.filter(p => p.status === filters.status)
   if (filters?.month) results = results.filter(p => p.month === filters.month)
   return results
 }
 
-export async function getStockPick(id: string) {
+export const getStockPick = (id) => {
   return stockPicks.find(p => p.id === id)
 }
 
@@ -150,4 +152,101 @@ export function getBadgeText(percentChange: number) {
   if (absChange < 10) return 'Moderate'
   if (absChange < 20) return 'Significant'
   return 'Major'
+}
+
+// New: Transaction & Balance functions
+export async function initTransactions() {
+  await db.initTransactions()
+}
+
+export async function createDepositTransaction(data: Omit<db.DepositTransaction, 'id' | 'createdAt'>) {
+  return await db.createDepositTransaction(data)
+}
+
+export async function updateDepositTransaction(id: string, status: 'approved' | 'rejected') {
+  return await db.updateDepositTransaction(id, status)
+}
+
+export async function createWithdrawalTransaction(data: Omit<db.WithdrawalTransaction, 'id' | 'requestedAt'>) {
+  return await db.createWithdrawalTransaction(data)
+}
+
+export async function updateWithdrawalTransaction(id: string, status: 'approved' | 'rejected') {
+  return await db.updateWithdrawalTransaction(id, status)
+
+export async function getStakingRequests(filters?: { status?: string; userId?: string }) {
+  return await db.getStakingRequests(filters)
+}
+
+export async function createStakingRequest(data: Omit<StakingRequest, 'id' | 'createdAt'>) {
+  return await db.createStakingRequest(data)
+}
+
+export async function updateStakingRequest(id: string, data: Partial<StakingRequest>) {
+  return await db.updateStakingRequest(id, data)
+}
+
+export async function getStakeEarnings(filters?: { userId?: string; stakeId?: string }) {
+  return await db.getStakeEarnings(filters)
+}
+
+export async function createStakeEarnings(data: Omit<StakeEarnings, 'id' | 'createdAt'>) {
+  return await db.createStakeEarnings(data)
+}
+
+export async function getUserSecurityCodes(userId: string) {
+  return await db.getUserSecurityCodes(userId)
+}
+
+export async function createUserSecurityCode(data: Omit<UserSecurityCode, 'id'>) {
+  return await db.createUserSecurityCode(data)
+}
+
+export async function updateUserSecurityCode(id: string, data: Partial<UserSecurityCode>) {
+  return await db.updateUserSecurityCode(id, data)
+}
+
+export async function getAPYConfigurations(ticker?: string) {
+  return await db.getAPYConfigurations(ticker)
+}
+
+export async function createAPYConfiguration(data: Omit<APYConfiguration, 'id'>) {
+  return await db.createAPYConfiguration(data)
+}
+
+export async function updateAPYConfiguration(id: string, data: Partial<APYConfiguration>) {
+  return await db.updateAPYConfiguration(id, data)
+}
+
+export async function getMessageBroadcasts(activeOnly?: boolean) {
+  return await db.getMessageBroadcasts(activeOnly)
+}
+
+export async function createMessageBroadcast(data: Omit<MessageBroadcast, 'id' | 'createdAt'>) {
+  return await db.createMessageBroadcast(data)
+}
+
+export async function updateMessageBroadcast(id: string, data: Partial<MessageBroadcast>) {
+  return await db.updateMessageBroadcast(id, data)
+}
+
+export async function getUserMessages(userId: string) {
+  return await db.getUserMessages(userId)
+}
+
+export async function createUserMessage(data: Omit<UserMessage, 'id' | 'createdAt'>) {
+  return await db.createUserMessage(data)
+}
+}
+
+export async function getUserBalance(userId: string) {
+  return await db.getUserBalance(userId)
+}
+
+export async function getDepositTransactions(filters?: { status?: string; userId?: string }) {
+  return await db.getDepositTransactions(filters)
+}
+
+export async function getWithdrawalTransactions(filters?: { status?: string; userId?: string }) {
+  return await db.getWithdrawalTransactions(filters)
 }

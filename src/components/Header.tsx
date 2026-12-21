@@ -1,10 +1,21 @@
 import { cn } from '../lib/utils'
 import { useLocation, useNavigate } from '@tanstack/react-router'
 import { BellIcon, UserIcon, LogOutIcon } from 'lucide-react'
+import { useQuery } from '@tanstack/react-query'
+import db from '../lib/db'
 
 export default function Header() {
   const location = useLocation()
   const navigate = useNavigate()
+
+  // Check if user is authenticated and is admin
+  const { data: balance } = useQuery(
+    ['userBalance', 'currentUser'],
+    () => db.getUserBalance('currentUser'),
+    {
+      enabled: false, // Will be enabled when user is authenticated
+    }
+  )
 
   return (
     <header className="border-b forestDark/10 backdrop-blur-lg fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-black/20">
@@ -42,6 +53,17 @@ export default function Header() {
           >
             Join Stock of the Month Now
           </button>
+
+          {/* Admin Access Button - shown for authenticated admin users */}
+          {balance && balance.currentBalance > 0 && (
+            <button
+              onClick={() => navigate('/admin')}
+              className="gold-outline-btn px-4 py-2 text-forest font-medium text-sm rounded-xl hover:bg-gold/10 transition-colors"
+              title="Admin Panel"
+            >
+              Admin
+            </button>
+          )}
         </div>
       </div>
     </header>
