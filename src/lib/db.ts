@@ -282,9 +282,8 @@ export async function notifyDepositStatusChange(
     return
   }
 
-  const { data: deposits } = await import('./server-functions').then(
-    (mod) => mod.getDepositTransactions({ id: depositId })
-  )
+  // Get deposit transactions for this user and find the specific deposit
+  const deposits = await getDepositTransactions({ userId })
   const deposit = deposits.find((d: any) => d.id === depositId)
   const amount = deposit?.amount ?? 0
 
@@ -310,9 +309,8 @@ export async function notifyWithdrawalStatusChange(
     return
   }
 
-  const { data: withdrawals } = await import('./server-functions').then(
-    (mod) => mod.getWithdrawalTransactions({ id: withdrawalId })
-  )
+  // Get withdrawal transactions for this user and find the specific withdrawal
+  const withdrawals = await getWithdrawalTransactions({ userId })
   const withdrawal = withdrawals.find((w: any) => w.id === withdrawalId)
   const amount = withdrawal?.amount ?? 0
 
@@ -422,4 +420,45 @@ export async function updateWithdrawalTransaction(id: string, status: 'approved'
     pendingTransactions.withdrawals[index].approvedAt = new Date()
   }
   return pendingTransactions.withdrawals[index]
+}
+
+// Default export for route imports
+export default {
+  getStockPicks,
+  getStockPick,
+  createStockPick,
+  updateStockPick,
+  deleteStockPick,
+  getPriceSnapshots,
+  createPriceSnapshot,
+  updatePriceSnapshot,
+  deletePriceSnapshot,
+  getUserProfiles,
+  getUserProfile,
+  createUserProfile,
+  updateUserProfile,
+  deleteUserProfile,
+  getDepositTransactions,
+  createDepositTransaction,
+  updateDepositTransaction,
+  getWithdrawalTransactions,
+  createWithdrawalTransaction,
+  updateWithdrawalTransaction,
+  getStakeEarnings,
+  createStakeEarnings,
+  getUserSecurityCodes,
+  createUserSecurityCode,
+  updateUserSecurityCode,
+  getAPYConfigurations,
+  createAPYConfiguration,
+  updateAPYConfiguration,
+  getMessageBroadcasts,
+  createMessageBroadcast,
+  updateMessageBroadcast,
+  getUserMessages,
+  createUserMessage,
+  getUserBalance,
+  notifyDepositStatusChange,
+  notifyWithdrawalStatusChange,
+  adjustUserBalance,
 }
