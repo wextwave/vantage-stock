@@ -221,7 +221,6 @@ export async function createUserMessage(data: Omit<UserMessage, 'id' | 'createdA
   userMessages.push(newMessage)
   return newMessage
 }
-}
 
 // Get user balance including pending transactions
 export async function getUserBalance(userId: string): Promise<UserBalance> {

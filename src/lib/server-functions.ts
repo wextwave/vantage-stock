@@ -1,5 +1,6 @@
 import { db } from './db'
 import { stockPickSchema, priceSnapshotSchema, userProfileSchema, type StockPick, type PriceSnapshot, type UserProfile } from './zod'
+export type { StakingRequest, StakeEarnings, UserSecurityCode, APYConfiguration, MessageBroadcast, UserMessage } from './zod'
 
 // Stock Picks
 export type { StockPick }
@@ -13,14 +14,14 @@ const priceSnapshots: PriceSnapshot[] = []
 const userProfiles: UserProfile[] = []
 
 // Stock Picks management
-export async function getStockPicks(filters?: { status?: string; month?: string }) {
+export const getStockPicks = (filters) => {
   let results = [...stockPicks]
   if (filters?.status) results = results.filter(p => p.status === filters.status)
   if (filters?.month) results = results.filter(p => p.month === filters.month)
   return results
 }
 
-export async function getStockPick(id: string) {
+export const getStockPick = (id) => {
   return stockPicks.find(p => p.id === id)
 }
 
@@ -172,9 +173,6 @@ export async function createWithdrawalTransaction(data: Omit<db.WithdrawalTransa
 
 export async function updateWithdrawalTransaction(id: string, status: 'approved' | 'rejected') {
   return await db.updateWithdrawalTransaction(id, status)
-//
-// ===== NEW: Server Function Exports =====
-export type { StakingRequest, StakeEarnings, UserSecurityCode, APYConfiguration, MessageBroadcast, UserMessage } from './zod'
 
 export async function getStakingRequests(filters?: { status?: string; userId?: string }) {
   return await db.getStakingRequests(filters)
