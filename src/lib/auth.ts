@@ -16,15 +16,15 @@ export const isAdmin = (): boolean => {
 }
 
 export const useAuth = () => {
-  const { data: isAuth } = useQuery(['isAuthenticated'], () => ({
-    value: isAuthenticated(),
-  }), {
+  const { data: isAuth } = useQuery({
+    queryKey: ['isAuthenticated'],
+    queryFn: () => ({ value: isAuthenticated() }),
     staleTime: 60000,
   })
 
-  const { data: isAdmin } = useQuery(['isAdmin'], () => ({
-    value: isAdmin(),
-  }), {
+  const { data: isAdmin } = useQuery({
+    queryKey: ['isAdmin'],
+    queryFn: () => ({ value: isAdmin() }),
     staleTime: 60000,
   })
 

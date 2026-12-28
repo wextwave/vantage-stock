@@ -21,23 +21,23 @@ export const Route = createFileRoute('/admin-staking')({
       )
     }
 
-    const { data: pendingRequests } = useQuery(
-      ['stakingRequestsPending'],
-      () => db.getStakingRequests({ status: 'pending' }),
-      { enabled: false }
-    )
+    const { data: pendingRequests } = useQuery({
+      queryKey: ['stakingRequestsPending'],
+      queryFn: () => db.getStakingRequests({ status: 'pending' }),
+      enabled: false,
+    })
 
-    const { data: activeRequests } = useQuery(
-      ['stakingRequestsActive'],
-      () => db.getStakingRequests({ status: 'approved' }),
-      { enabled: false }
-    )
+    const { data: activeRequests } = useQuery({
+      queryKey: ['stakingRequestsActive'],
+      queryFn: () => db.getStakingRequests({ status: 'approved' }),
+      enabled: false,
+    })
 
-    const { data: rejectedRequests } = useQuery(
-      ['stakingRequestsRejected'],
-      () => db.getStakingRequests({ status: 'rejected' }),
-      { enabled: false }
-    )
+    const { data: rejectedRequests } = useQuery({
+      queryKey: ['stakingRequestsRejected'],
+      queryFn: () => db.getStakingRequests({ status: 'rejected' }),
+      enabled: false,
+    })
 
     const handleApprove = async (requestId: string) => {
       try {

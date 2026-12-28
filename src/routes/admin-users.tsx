@@ -31,17 +31,17 @@ export const Route = createFileRoute('/admin-users')({
       )
     }
 
-    const { data: users } = useQuery(['userProfiles'], () => db.getUserProfiles(), {
+    const { data: users } = useQuery({
+      queryKey: ['userProfiles'],
+      queryFn: () => db.getUserProfiles(),
       enabled: false,
     })
 
-    const { data: balances } = useQuery(
-      ['userBalances'],
-      () => db.getUserBalance('currentUser'),
-      {
-        enabled: false,
-      }
-    )
+    const { data: balances } = useQuery({
+      queryKey: ['userBalances'],
+      queryFn: () => db.getUserBalance('currentUser'),
+      enabled: false,
+    })
 
     return (
       <main className="relative z-10 py-24">

@@ -31,18 +31,21 @@ If you prefer not to use Tailwind CSS:
 4. Remove `@tailwindcss/vite` and `tailwindcss` from `package.json`
 
 
-## Deploy with Nitro
+## Deploy with Nitro on Vercel
 
-This project uses Nitro as a generic server adapter, so it can run on any Node-compatible host.
+This project uses the Nitro Vercel preset. It can be previewed locally with:
+
+```bash
+npm run dev
+```
+
+For a production build:
 
 ```bash
 npm run build
-node .output/server/index.mjs
 ```
 
-The build output is a self-contained Node server. To deploy, push the `.output/` directory to your host (Render, Fly.io, your own VPS, etc.) and run the server command above.
-
-For host-specific presets (Vercel, Netlify, Cloudflare, AWS Lambda, etc.) and tuning, see https://v3.nitro.build/deploy.
+Push the repository to Vercel for a zero-config deployment. The build creates Vercel build output in `.vercel/output/`.
 
 
 

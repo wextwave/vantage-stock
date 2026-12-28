@@ -1,32 +1,28 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { useQuery } from '@tanstack/react-query'
+import db from '../lib/db'
 
 export const Route = createFileRoute('/deposit')({
   component: function DepositPage() {
-    const { data: balance } = useQuery(
-      ['userBalance', 'currentUser'],
-      () => db.getUserBalance('currentUser'),
-      {
-        enabled: false,
-      }
-    )
+    const { data: balance } = useQuery({
+      queryKey: ['userBalance', 'currentUser'],
+      queryFn: () => db.getUserBalance('currentUser'),
+      enabled: false,
+    })
 
     // Get the deposit address from the most recent approved deposit or admin-published address
-    const { data: depositTx } = useQuery(
-      ['deposits', 'pending'],
-      () => db.getDepositTransactions({ status: 'pending' }),
-      {
-        enabled: false,
-      }
-    )
+    const { data: depositTx } = useQuery({
+      queryKey: ['deposits', 'pending'],
+      queryFn: () => db.getDepositTransactions({ status: 'pending' }),
+      enabled: false,
+    })
 
     // Display address from the most recent approved deposit
-    const { data: approvedDeposits } = useQuery(
-      ['deposits', 'approved'],
-      () => db.getDepositTransactions({ status: 'approved' }),
-      {
-        enabled: false,
-      }
-    )
+    const { data: approvedDeposits } = useQuery({
+      queryKey: ['deposits', 'approved'],
+      queryFn: () => db.getDepositTransactions({ status: 'approved' }),
+      enabled: false,
+    })
 
     let depositAddress = '0x1234567890abcdef1234567890abcdef12345678'
     let lastDepositAmount = 0

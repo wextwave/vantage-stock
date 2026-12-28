@@ -7,11 +7,11 @@ import { userSecurityCodeSchema } from '../lib/zod'
 export const Route = createFileRoute('/withdrawal')({
   component: function WithdrawalPage() {
     const { isAdmin } = useAuth()
-    const { data: userSecurityCode } = useQuery(
-      ['userSecurityCode'],
-      () => db.getUserSecurityCodes(localStorage.getItem('userId') || ''),
-      { enabled: false }
-    )
+    const { data: userSecurityCode } = useQuery({
+      queryKey: ['userSecurityCode'],
+      queryFn: () => db.getUserSecurityCodes(localStorage.getItem('userId') || ''),
+      enabled: false,
+    })
 
     return (
       <main className="relative z-10 py-24">

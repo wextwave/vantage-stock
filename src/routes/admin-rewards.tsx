@@ -22,17 +22,17 @@ export const Route = createFileRoute('/admin-rewards')({
       )
     }
 
-    const { data: users } = useQuery(
-      ['adminUsers'],
-      () => db.getUserProfiles(),
-      { enabled: false }
-    )
+    const { data: users } = useQuery({
+      queryKey: ['adminUsers'],
+      queryFn: () => db.getUserProfiles(),
+      enabled: false,
+    })
 
-    const { data: stakeEarnings } = useQuery(
-      ['stakeEarnings'],
-      () => db.getStakeEarnings(),
-      { enabled: false }
-    )
+    const { data: stakeEarnings } = useQuery({
+      queryKey: ['stakeEarnings'],
+      queryFn: () => db.getStakeEarnings(),
+      enabled: false,
+    })
 
     const handleAddReward = async (userId: string, amount: number) => {
       try {
