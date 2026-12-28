@@ -15,7 +15,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col md:flex-row gap-4 text-xs text-forest-soft">
-          <a href="/terms" className="hover:underline">Terms of Use</a>
+          <a href="/terms" className="hover:underline">Terms of Us0e</a>
           <a href="/privacy" className="hover:underline">Privacy Policy</a>
           <a href="/disclaimer" className="hover:underline">Risk Disclosure</a>
         </div>
