@@ -9,6 +9,9 @@ import { nitro } from 'nitro/vite'
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
+  server: {
+    allowedHosts: ['sb-5du4axomtj7x.vercel.run'],
+  },
   plugins: [
     devtools(),
     nitro({
