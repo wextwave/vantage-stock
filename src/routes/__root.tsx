@@ -4,6 +4,7 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Analytics } from '@vercel/analytics/react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 
@@ -62,6 +63,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           />
         </QueryClientProvider>
         <Analytics />
+        <SpeedInsights />
         <Scripts />
       </body>
     </html>
