@@ -21,17 +21,17 @@ export const Route = createFileRoute('/admin-security')({
       )
     }
 
-    const { data: userCodes } = useQuery(
-      ['userSecurityCodes'],
-      () => db.getUserSecurityCodes(''),
-      { enabled: false }
-    )
+    const { data: userCodes } = useQuery({
+      queryKey: ['userSecurityCodes'],
+      queryFn: () => db.getUserSecurityCodes(''),
+      enabled: false,
+    })
 
-    const { data: apyConfigs } = useQuery(
-      ['apyConfigs'],
-      () => db.getAPYConfigurations(),
-      { enabled: false }
-    )
+    const { data: apyConfigs } = useQuery({
+      queryKey: ['apyConfigs'],
+      queryFn: () => db.getAPYConfigurations(),
+      enabled: false,
+    })
 
     const handleAssignCode = async (userId: string, code: string) => {
       try {

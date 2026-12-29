@@ -7,11 +7,11 @@ import { userProfileSchema } from '../lib/zod'
 export const Route = createFileRoute('/profile')({
   component: function ProfilePage() {
     const { isAdmin } = useAuth()
-    const { data: userProfile } = useQuery(
-      ['userProfile'],
-      () => db.getUserProfile(localStorage.getItem('userId') || ''),
-      { enabled: false }
-    )
+    const { data: userProfile } = useQuery({
+      queryKey: ['userProfile'],
+      queryFn: () => db.getUserProfile(localStorage.getItem('userId') || ''),
+      enabled: false,
+    })
 
     const [widgetEnabled, setWidgetEnabled] = React.useState(
       userProfile?.widgetPreferences?.showSupportWidget ?? true

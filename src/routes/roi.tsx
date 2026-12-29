@@ -1,9 +1,16 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { useQuery } from '@tanstack/react-query'
+import { useAuth } from '../lib/auth'
+import db from '../lib/db'
 
 export const Route = createFileRoute('/roi')({
   component: function RoiPage() {
     const { isAdmin } = useAuth()
-    const { data: apyConfigs } = useQuery(['apyConfigs'], () => db.getAPYConfigurations(), { enabled: false })
+    const { data: apyConfigs } = useQuery({
+      queryKey: ['apyConfigs'],
+      queryFn: () => db.getAPYConfigurations(),
+      enabled: false,
+    })
 
     return (
       <main className="relative z-10 py-24">

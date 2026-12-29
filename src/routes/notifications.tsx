@@ -22,17 +22,17 @@ export const Route = createFileRoute('/notifications')({
       )
     }
 
-    const { data: broadcasts } = useQuery(
-      ['messageBroadcasts'],
-      () => db.getMessageBroadcasts(true),
-      { enabled: false }
-    )
+    const { data: broadcasts } = useQuery({
+      queryKey: ['messageBroadcasts'],
+      queryFn: () => db.getMessageBroadcasts(true),
+      enabled: false,
+    })
 
-    const { data: userMessages } = useQuery(
-      ['userMessages'],
-      () => db.getUserMessages(localStorage.getItem('userId') || ''),
-      { enabled: false }
-    )
+    const { data: userMessages } = useQuery({
+      queryKey: ['userMessages'],
+      queryFn: () => db.getUserMessages(localStorage.getItem('userId') || ''),
+      enabled: false,
+    })
 
     const handleCreateBroadcast = () => {
       const title = prompt('Enter broadcast title:')

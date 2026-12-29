@@ -22,11 +22,11 @@ export const Route = createFileRoute('/admin-support')({
       )
     }
 
-    const { data: conversations } = useQuery(
-      ['supportConversations'],
-      () => db.getUserMessages(''), // Get all messages
-      { enabled: false }
-    )
+    const { data: conversations } = useQuery({
+      queryKey: ['supportConversations'],
+      queryFn: () => db.getUserMessages(''),
+      enabled: false,
+    })
 
     const handleSendReply = async (conversationId: string, reply: string) => {
       try {

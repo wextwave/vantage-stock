@@ -9,13 +9,11 @@ export default function Header() {
   const navigate = useNavigate()
 
   // Check if user is authenticated and is admin
-  const { data: balance } = useQuery(
-    ['userBalance', 'currentUser'],
-    () => db.getUserBalance('currentUser'),
-    {
-      enabled: false, // Will be enabled when user is authenticated
-    }
-  )
+  const { data: balance } = useQuery({
+    queryKey: ['userBalance', 'currentUser'],
+    queryFn: () => db.getUserBalance('currentUser'),
+    enabled: false,
+  })
 
   return (
     <header className="border-b forestDark/10 backdrop-blur-lg fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-black/20">
